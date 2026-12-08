@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Grid View" />
+  <title>Grid View — Hyperlocal Peer-to-Peer Gadget Sharing</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="mobile-frame-mode">
+  <div class="desktop-stage-bar">
+    <span><strong>Grid View</strong> • Hyperlocal Mobile Platform</span>
+    <button type="button" class="stage-toggle-btn" id="toggleFrameBtn">Expand Full Width</button>
+  </div>
+
+  <div class="app-shell" id="appShell">
+    <div class="phone-speaker-notch" aria-hidden="true"></div>
+    <!-- TOP MOBILE APP BAR -->
+    <header class="app-header">
+      <button type="button" class="brand" id="brandHomeBtn">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+        </span>
+        <span>
+          Grid View
+          <span class="brand-sub">15 km Verified Sharing</span>
+        </span>
+      </button>
+
+      <div class="header-actions">
+        <button type="button" class="icon-circle-btn" id="themeToggleBtn" title="Quick light/dark toggle" aria-label="Toggle dark mode">
+          <svg id="themeIconSun" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round" />
+          </svg>
+          <svg id="themeIconMoon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <button type="button" class="icon-circle-btn" id="openSettingsBtn" title="App Settings &amp; Theme" aria-label="Open app settings">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+
+        <button type="button" class="icon-pill-btn" id="installAppBtn" title="Install mobile app">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" />
+          </svg>
+          <span>Install</span>
+        </button>
+
+        <button type="button" class="profile-pill-btn" id="profileTriggerBtn" title="Profile, Sign In & Security">
+          <span class="user-avatar" id="userAvatar">AR</span>
+          <span class="profile-pill-name" id="userDisplayName">Aarav</span>
+          <span class="kyc-dot" id="headerKycDot" title="ID Verification Status"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- EXPLORE SCREEN -->
+      <section id="page-explore" class="screen">
+        <!-- 15KM GEO-FENCE BAR -->
+        <div class="geofence-bar" id="geofenceBar">
+          <button type="button" class="geo-zone-btn" id="openLocationBtn">
+            <span class="geo-pin">&#128205;</span>
+            <span id="geoLocationLabel">Indiranagar, Bengaluru</span>
+            <span class="geo-radius-tag" id="geoRadiusTag">&le; 15 km</span>
+          </button>
+          <button type="button" class="gps-quick-btn" id="quickGpsBtn" title="Use your phone's live GPS">
+            <span class="gps-dot" id="gpsStatusDot"></span>
+            <span id="quickGpsLabel">Phone GPS</span>
+          </button>
+        </div>
+
+        <div class="mobile-hero">
+          <div class="mobile-hero-top">
+            <div>
+              <span class="hero-eyebrow">ID-Verified &bull; Escrow Protected</span>
+              <h1>Rent idle tech within 15 km.</h1>
+            </div>
+            <button type="button" class="hero-mini-cta" id="heroListBtn">+ Lend</button>
+          </div>
+          <p>Borrow rarely used cameras, drones, iPads &amp; tools from verified neighbors with period pricing and damage protection.</p>
+          <div class="hero-stats-row" id="heroStats"></div>
+        </div>
+
+        <div class="index-trust-ribbon" aria-label="Platform protections">
+          <button type="button" class="trust-pill-card" data-jump-security>
+            <span class="dot"></span>
+            <span>KYC ID Proof</span>
+          </button>
+          <button type="button" class="trust-pill-card" data-jump-security>
+            <span class="dot"></span>
+            <span>Damage Ledger</span>
+          </button>
+          <button type="button" class="trust-pill-card" data-jump-security>
+            <span class="dot"></span>
+            <span>15 km Escrow</span>
+          </button>
+        </div>
+
+        <!-- CURATED RENTAL COLLECTIONS -->
+        <div class="spotlight-section">
+          <div class="spotlight-header">
+            <span class="spotlight-title">Curated Rentals Near You</span>
+            <span class="spotlight-sub">Tap to book</span>
+          </div>
+          <div class="spotlight-strip" id="rentalSpotlight"></div>
+        </div>
+
+        <div class="sticky-controls" id="exploreToolbar">
+          <!-- RENTAL DURATION PRICING BAR -->
+          <div class="duration-bar" id="durationSwitchBar" role="group" aria-label="Preview rental duration pricing">
+            <span class="duration-label">Rent for</span>
+            <div class="duration-pills">
+              <button type="button" class="dur-pill active" data-preview-days="1">1 Day</button>
+              <button type="button" class="dur-pill" data-preview-days="3">Weekend (3d)</button>
+              <button type="button" class="dur-pill" data-preview-days="7">1 Week &bull; 25% off</button>
+              <button type="button" class="dur-pill" data-preview-days="14">2 Weeks</button>
+            </div>
+          </div>
+
+          <div class="search-row">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                type="search"
+                id="searchInput"
+                class="search-input"
+                placeholder="Search DSLR, drone, iPad, Switch..."
+              />
+            </div>
+
+            <button type="button" class="filter-trigger-btn" id="openFiltersBtn" aria-label="Open filters">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="4" y1="6" x2="20" y2="6" stroke-linecap="round" />
+                <line x1="7" y1="12" x2="17" y2="12" stroke-linecap="round" />
+                <line x1="10" y1="18" x2="14" y2="18" stroke-linecap="round" />
+              </svg>
+              <span>Filters</span>
+              <span class="filter-dot hidden" id="activeFilterDot"></span>
+            </button>
+          </div>
+
+          <div class="category-strip" id="categoryStrip"></div>
+
+          <div class="subbar-row">
+            <span id="resultsCount" class="results-count">Showing 0 gadgets</span>
+            <div class="subbar-right">
+              <button type="button" class="text-link-btn hidden" id="clearFiltersBtn">Reset</button>
+              <div class="view-toggle" role="group" aria-label="Grid layout mode">
+                <button type="button" class="view-btn active" data-view="2col" title="2-Column Mobile Grid">2-Grid</button>
+                <button type="button" class="view-btn" data-view="1col" title="1-Column Card View">1-Col</button>
+                <button type="button" class="view-btn" data-view="list" title="Compact List View">List</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="outOfRadiusNotice" class="radius-notice hidden"></div>
+        <div class="gadget-grid view-2col" id="gadgetGrid"></div>
+
+        <div class="rental-guarantee-card">
+          <div>
+            <strong>Grid View Rental Guarantee</strong>
+            <p>Every booking includes ID Proof KYC verification, a 4-digit Pickup PIN, and Escrow Deposit Protection within your 15 km zone.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" data-jump-security>Security</button>
+        </div>
+      </section>
+
+      <!-- MY RENTALS SCREEN -->
+      <section id="page-rentals" class="screen hidden">
+        <div class="screen-header">
+          <div>
+            <h2>My Rentals</h2>
+            <p>Active periods, handover PINs, and damage-free trust history.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="backToExploreBtn">Explore</button>
+        </div>
+        <div class="dashboard-summary" id="rentalsSummary"></div>
+        <div class="panel-list" id="rentalsList"></div>
+      </section>
+
+      <!-- MY LISTINGS SCREEN -->
+      <section id="page-listings" class="screen hidden">
+        <div class="screen-header">
+          <div>
+            <h2>My Listings</h2>
+            <p>Verify renter IDs, approve periods, and inspect returns.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="resetDemoBtn">Reset Demo</button>
+        </div>
+        <div class="dashboard-summary" id="listingsSummary"></div>
+        <h3 class="subsection-title">Incoming &amp; Active Rental Periods</h3>
+        <div class="panel-list" id="incomingRequestsList"></div>
+        <h3 class="subsection-title">Your Listed Hardware</h3>
+        <div class="panel-list" id="myListingsList"></div>
+      </section>
+
+      <!-- SECURITY & PRIVACY CENTER SCREEN -->
+      <section id="page-security" class="screen hidden">
+        <div class="screen-header">
+          <div>
+            <h2>Trust, Privacy &amp; Security</h2>
+            <p>Platform governance, KYC verification, and 15 km geo-fencing.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="shareAppBtn">Share App</button>
+        </div>
+
+        <div class="security-banner-card" id="securityStatusCard"></div>
+
+        <div class="steps-stack">
+          <div class="step-card">
+            <div class="step-num">ID</div>
+            <div>
+              <h3>Mandatory Renter ID Proof (KYC)</h3>
+              <p>Renters must verify a College ID, Driving License, National ID, or Passport before booking. ID numbers are masked (<code>&bull;&bull;&bull;&bull; 4821</code>) across all public screens.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">15k</div>
+            <div>
+              <h3>Strict 15 km Hyperlocal Radius</h3>
+              <p>Haversine geo-fencing enforces sharing strictly within 15 km of your zone. Exact pickup spots remain hidden until a booking is approved.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">DP</div>
+            <div>
+              <h3>Damage Points &amp; Trust Score Ledger</h3>
+              <p>Clean returns earn +2 Trust Score. Minor or major hardware damage adds 1–3 Damage Points with deposit deductions. Accounts reaching 5 Damage Points are automatically restricted.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">PIN</div>
+            <div>
+              <h3>Escrow Deposit &amp; Handover PIN</h3>
+              <p>Every confirmed rental generates a 4-digit Handover PIN and protects equipment via refundable escrow deposits.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card" style="margin-top: 12px;">
+          <div>
+            <h3 style="margin: 0 0 4px; font-size: 0.94rem;">Manage Account, Privacy &amp; Theme</h3>
+            <p style="margin: 0; color: var(--ink-secondary); font-size: 0.8rem;">
+              Sign in with your profile, upload ID proof, adjust privacy controls, or customize app themes in Settings.
+            </p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="openProfileFromSecurityBtn">Open Profile &amp; KYC</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="openSettingsFromSecurityBtn">Theme &amp; Settings</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FIXED MOBILE BOTTOM TAB BAR -->
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+      <button type="button" class="bottom-tab active" data-page="explore">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </svg>
+        <span>Explore</span>
+      </button>
+
+      <button type="button" class="bottom-tab" data-page="rentals">
+        <span class="tab-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="5" width="18" height="16" rx="2" />
+            <line x1="16" y1="3" x2="16" y2="7" />
+            <line x1="8" y1="3" x2="8" y2="7" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span class="tab-badge" id="rentalsBadge">0</span>
+        </span>
+        <span>Rentals</span>
+      </button>
+
+      <button type="button" class="bottom-fab" id="openListModalBtn" aria-label="List an idle gadget">
+        <span class="fab-circle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+            <line x1="12" y1="5" x2="12" y2="19" stroke-linecap="round" />
+            <line x1="5" y1="12" x2="19" y2="12" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span>List Gear</span>
+      </button>
+
+      <button type="button" class="bottom-tab" data-page="listings">
+        <span class="tab-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+            <line x1="12" y1="22.08" x2="12" y2="12" />
+          </svg>
+          <span class="tab-badge" id="listingsBadge">0</span>
+        </span>
+        <span>Listings</span>
+      </button>
+
+      <button type="button" class="bottom-tab" data-page="security">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Security</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- PROFILE, AUTH & PRIVACY BOTTOM SHEET -->
+  <div class="modal-backdrop hidden" id="authProfileModal" role="dialog" aria-modal="true" aria-labelledby="authProfileTitle">
+    <div class="modal-dialog">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="authProfileTitle">Profile &amp; Security</h2>
+        <button type="button" class="close-btn" data-close-modal="authProfileModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="authProfileBody"></div>
+    </div>
+  </div>
+
+  <!-- 15KM LOCATION & RADIUS BOTTOM SHEET -->
+  <div class="modal-backdrop hidden" id="locationModal" role="dialog" aria-modal="true" aria-labelledby="locationModalTitle">
+    <div class="modal-dialog sheet-sm">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="locationModalTitle">15 km Sharing Zone</h2>
+        <button type="button" class="close-btn" data-close-modal="locationModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0 0 12px;font-size:0.82rem;color:var(--ink-secondary);">
+          For hardware safety and local handoffs, Grid View enforces a strict <strong>15 km maximum radius</strong> around your location.
+        </p>
+
+        <div class="gps-telemetry-card" id="gpsTelemetryCard">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong>Phone GPS Sensor</strong>
+            <span class="badge badge-gray" id="gpsBadgeState">Standby</span>
+          </div>
+          <div id="gpsStatusText" style="font-size:0.78rem;color:var(--ink-secondary);margin-top:4px;">
+            Tap below to lock onto your phone's real GPS coordinates (requires HTTPS or localhost).
+          </div>
+          <button type="button" class="btn btn-primary btn-sm btn-block" id="useGpsBtn" style="margin-top:10px;">
+            Use My Phone's Live GPS
+          </button>
+        </div>
+
+        <label class="switch-row">
+          <span>Auto-track live Phone GPS on startup</span>
+          <input type="checkbox" id="autoGpsToggle" />
+        </label>
+
+        <div class="form-field">
+          <label for="zoneSelect">Or Choose Demo Neighborhood</label>
+          <select id="zoneSelect"></select>
+        </div>
+
+        <div class="form-field">
+          <label for="radiusRangeInput">Search Radius (Max 15 km): <strong><span id="radiusLabel">15</span> km</strong></label>
+          <input type="range" id="radiusRangeInput" min="2" max="15" step="1" value="15" style="width:100%;accent-color:var(--primary);" />
+        </div>
+
+        <button type="button" class="btn btn-primary btn-block" data-close-modal="locationModal">Save Zone</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FILTERS BOTTOM SHEET -->
+  <div class="modal-backdrop hidden" id="filterModal" role="dialog" aria-modal="true" aria-labelledby="filterModalTitle">
+    <div class="modal-dialog sheet-sm">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="filterModalTitle">Filter &amp; Sort</h2>
+        <button type="button" class="close-btn" data-close-modal="filterModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-field">
+          <label for="maxPriceInput">Max Daily Rate: <strong>₹<span id="maxPriceLabel">3000</span>/day</strong></label>
+          <input type="range" id="maxPriceInput" min="200" max="3000" step="100" value="3000" style="width:100%;accent-color:var(--primary);" />
+        </div>
+
+        <div class="form-field">
+          <label for="sortSelect">Sort By</label>
+          <select id="sortSelect">
+            <option value="featured">Featured Idle Gear</option>
+            <option value="nearest">Nearest Distance (within 15 km)</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+          </select>
+        </div>
+
+        <label class="switch-row">
+          <span>Show available today only</span>
+          <input type="checkbox" id="availableOnlyInput" />
+        </label>
+
+        <div class="sheet-actions">
+          <button type="button" class="btn btn-secondary" id="sheetClearFiltersBtn">Reset</button>
+          <button type="button" class="btn btn-primary" data-close-modal="filterModal">Apply Filters</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GADGET DETAIL & BOOKING BOTTOM SHEET -->
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-dialog">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="detailTitle">Gadget Details</h2>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" class="icon-circle-btn" id="detailShareBtn" title="Share gadget" aria-label="Share gadget">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+          </button>
+          <button type="button" class="close-btn" data-close-modal="detailModal" aria-label="Close modal">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- LIST / EDIT GADGET BOTTOM SHEET -->
+  <div class="modal-backdrop hidden" id="listModal" role="dialog" aria-modal="true" aria-labelledby="listModalTitle">
+    <div class="modal-dialog sheet-sm">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="listModalTitle">List an Idle Gadget</h2>
+        <button type="button" class="close-btn" data-close-modal="listModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="listGadgetForm">
+          <input type="hidden" id="editingGadgetId" />
+          <div class="form-field">
+            <label for="gTitle">Gadget Name &amp; Model *</label>
+            <input type="text" id="gTitle" required placeholder="e.g., Sony Alpha a6400 Mirrorless" />
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="gCategory">Category *</label>
+              <select id="gCategory" required></select>
+            </div>
+            <div class="form-field">
+              <label for="gCondition">Condition *</label>
+              <select id="gCondition" required>
+                <option value="Like New">Like New</option>
+                <option value="Excellent">Excellent</option>
+                <option value="Good">Good</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="gPrice">Daily Rate (₹) *</label>
+              <input type="number" id="gPrice" min="50" max="10000" step="10" value="450" required />
+            </div>
+            <div class="form-field">
+              <label for="gDeposit">Deposit (₹) *</label>
+              <input type="number" id="gDeposit" min="0" max="50000" step="100" value="1500" required />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="gMaxDays">Max Rental Period (days)</label>
+              <input type="number" id="gMaxDays" min="1" max="60" value="14" required />
+            </div>
+            <div class="form-field">
+              <label for="gRetailPrice">Original Value (₹)</label>
+              <input type="number" id="gRetailPrice" min="500" max="500000" step="500" value="35000" />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="gLocationSelect">Pickup Zone (15 km grid) *</label>
+              <select id="gLocationSelect" required></select>
+            </div>
+            <div class="form-field">
+              <label for="gIdleFreq">Usage Frequency *</label>
+              <input type="text" id="gIdleFreq" required placeholder="Used ~1x/month" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="gAccessories">Included Accessories (comma-separated)</label>
+            <input type="text" id="gAccessories" placeholder="Case, SD card, 2 batteries, charger" />
+          </div>
+
+          <div class="form-field">
+            <label for="gDescription">Description &amp; Handoff Notes *</label>
+            <textarea id="gDescription" rows="2" required placeholder="Why it sits idle & pickup details..."></textarea>
+          </div>
+
+          <div class="form-field">
+            <label for="gImageFile">Gadget Photo (optional — camera or gallery)</label>
+            <input type="file" id="gImageFile" accept="image/*" capture="environment" />
+          </div>
+
+          <div id="listFormError" class="form-error hidden"></div>
+          <button type="submit" class="btn btn-primary btn-block" id="listSubmitBtn">Publish to Grid View</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- OWNER RETURN INSPECTION & DAMAGE POINTS SHEET -->
+  <div class="modal-backdrop hidden" id="inspectModal" role="dialog" aria-modal="true" aria-labelledby="inspectModalTitle">
+    <div class="modal-dialog sheet-sm">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="inspectModalTitle">Return Inspection &amp; Damage Points</h2>
+        <button type="button" class="close-btn" data-close-modal="inspectModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="inspectForm">
+          <input type="hidden" id="inspectBookingId" />
+          <p id="inspectSummary" style="margin:0 0 12px;font-size:0.84rem;color:var(--ink-secondary);"></p>
+
+          <div class="form-field">
+            <label for="inspectOutcome">Hardware Condition on Return</label>
+            <select id="inspectOutcome" required>
+              <option value="clean">Clean Return — No Damage (+2 Trust Score to Renter)</option>
+              <option value="minor">Minor Damage / Scuff (+1 Damage Point, -5 Trust Score)</option>
+              <option value="major">Major Damage / Missing Part (+3 Damage Points, -20 Trust Score)</option>
+            </select>
+          </div>
+
+          <div class="form-field" id="deductionField">
+            <label for="inspectDeduction">Deposit Deduction for Repair (₹)</label>
+            <input type="number" id="inspectDeduction" min="0" max="50000" step="50" value="0" />
+          </div>
+
+          <div class="form-field">
+            <label for="inspectNote">Inspection Notes *</label>
+            <textarea id="inspectNote" rows="2" required placeholder="e.g., Lens clean and all batteries returned, or scratch on gimbal arm..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Record Inspection &amp; Settle Deposit</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- OWNER CHAT BOTTOM SHEET -->
+  <div class="modal-backdrop hidden" id="chatModal" role="dialog" aria-modal="true" aria-labelledby="chatModalTitle">
+    <div class="modal-dialog sheet-sm">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="chatModalTitle">Encrypted In-App Chat</h2>
+        <button type="button" class="close-btn" data-close-modal="chatModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="chatSubtitle" class="chat-subtitle"></div>
+        <div class="chat-thread" id="chatThread"></div>
+        <div class="chat-quick-chips" id="chatQuickChips">
+          <button type="button" class="spec-chip" data-quick-msg="Is it available for this period?">Available?</button>
+          <button type="button" class="spec-chip" data-quick-msg="Where within our 15 km zone should we meet?">Pickup spot?</button>
+          <button type="button" class="spec-chip" data-quick-msg="Are all accessories and batteries charged?">Accessories ready?</button>
+        </div>
+        <form id="chatForm" class="chat-input-row">
+          <input type="text" id="chatInput" placeholder="Message without sharing personal phone..." required />
+          <button type="submit" class="btn btn-primary btn-sm">Send</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEW BOTTOM SHEET -->
+  <div class="modal-backdrop hidden" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+    <div class="modal-dialog sheet-sm">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="reviewModalTitle">Return &amp; Review Gadget</h2>
+        <button type="button" class="close-btn" data-close-modal="reviewModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="reviewForm">
+          <input type="hidden" id="reviewBookingId" />
+          <div class="form-field">
+            <label for="reviewRating">Rating</label>
+            <select id="reviewRating" required>
+              <option value="5">5 - Excellent condition &amp; smooth handoff</option>
+              <option value="4">4 - Great experience</option>
+              <option value="3">3 - Good, worked as expected</option>
+              <option value="2">2 - Fair</option>
+              <option value="1">1 - Poor</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="reviewComment">Review Comment</label>
+            <textarea id="reviewComment" rows="3" required placeholder="How did the gadget perform?"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Submit Review</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP SETTINGS & THEME BOTTOM SHEET -->
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-dialog sheet-sm">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="settingsModalTitle">App Settings &amp; Theme</h2>
+        <button type="button" class="close-btn" data-close-modal="settingsModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="profile-section-card">
+          <h3>Color Mode</h3>
+          <div class="mode-segmented" id="settingsColorMode">
+            <button type="button" class="mode-seg-btn active" data-theme-mode="light">Light</button>
+            <button type="button" class="mode-seg-btn" data-theme-mode="dark">Dark</button>
+            <button type="button" class="mode-seg-btn" data-theme-mode="auto">System</button>
+          </div>
+        </div>
+
+        <div class="profile-section-card">
+          <h3>Theme Palette</h3>
+          <div class="theme-swatches" id="settingsPaletteGrid">
+            <button type="button" class="swatch-btn active" data-palette="indigo">
+              <span class="swatch-dot" style="background:linear-gradient(135deg,#4f46e5,#0ea5e9);"></span>
+              <span>Indigo Blueprint</span>
+            </button>
+            <button type="button" class="swatch-btn" data-palette="emerald">
+              <span class="swatch-dot" style="background:linear-gradient(135deg,#059669,#14b8a6);"></span>
+              <span>Emerald Forest</span>
+            </button>
+            <button type="button" class="swatch-btn" data-palette="amethyst">
+              <span class="swatch-dot" style="background:linear-gradient(135deg,#7c3aed,#ec4899);"></span>
+              <span>Royal Amethyst</span>
+            </button>
+            <button type="button" class="swatch-btn" data-palette="amber">
+              <span class="swatch-dot" style="background:linear-gradient(135deg,#d97706,#f97316);"></span>
+              <span>Sunset Amber</span>
+            </button>
+            <button type="button" class="swatch-btn" data-palette="mono">
+              <span class="swatch-dot" style="background:linear-gradient(135deg,#0f172a,#64748b);"></span>
+              <span>Obsidian Mono</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="profile-section-card">
+          <h3>Default Grid Layout</h3>
+          <div class="mode-segmented" id="settingsLayoutMode">
+            <button type="button" class="mode-seg-btn active" data-default-view="2col">2-Grid</button>
+            <button type="button" class="mode-seg-btn" data-default-view="1col">1-Col</button>
+            <button type="button" class="mode-seg-btn" data-default-view="list">List</button>
+          </div>
+        </div>
+
+        <div class="sheet-actions">
+          <button type="button" class="btn btn-secondary" id="settingsOpenProfileBtn">Profile &amp; Privacy</button>
+          <button type="button" class="btn btn-primary" data-close-modal="settingsModal">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSTALL APP GUIDE SHEET -->
+  <div class="modal-backdrop hidden" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal-dialog sheet-sm">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="installModalTitle">Install Grid View App</h2>
+        <button type="button" class="close-btn" data-close-modal="installModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="installModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
