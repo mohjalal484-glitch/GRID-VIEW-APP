@@ -1,4 +1,4 @@
-fconst CACHE_NAME = "gridview-pwa-v7";
+CACHE_NAME = "gridview-pwa-v7";
 const APP_SHELL = [
   "./",
   "./index.html",
